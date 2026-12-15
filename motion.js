@@ -1,5 +1,21 @@
 const $=selector=>document.querySelector(selector);
+// Set the public URL of each completed project to activate its entry.
+const projectURLs={model:'',dashboard:''};
+const future=$('#future-projects').content;
+for(const link of future.querySelectorAll('[data-project]')){
+  const url=projectURLs[link.dataset.project];
+  if(url.startsWith('https://'))link.href=url;
+  else link.remove();
+}
+if(future.querySelector('a')){
+  $('#tools').before(future);
+  const link=document.createElement('a');
+  link.href='#projects';
+  link.textContent='Projects';
+  $('nav a[href="#tools"]').before(link);
+}
 const chapters=[...document.querySelectorAll('section')];
+$('.progress').lastChild.textContent=String(chapters.length).padStart(2,'0');
 const nav=$('nav'), menu=$('#menu'), links=[...nav.children,$('.connect')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -133,3 +149,59 @@ sound.onclick = async () => {
   sound.setAttribute('aria-pressed',enabled);
   sound.lastChild.textContent=enabled?'Sound on':'Sound off';
 };
+
+// Keep normal page scrolling available while either gallery is visible.
+function gallery(root, selector, titles) {
+  const items=[...root.querySelectorAll(selector)];
+  const [prev,next]=root.querySelectorAll('.switch button');
+  const play=root.querySelector('#play');
+  let index=0, visible=false, paused=reduced.matches;
+  function sync(){
+    if(!play)return;
+    items.forEach((video,i)=>{
+      if(i!==index || paused || !visible || document.hidden)video.pause();
+      else video.play().catch(()=>state());
+    });
+    state();
+  }
+  function state(){
+    const stopped=items[index].paused;
+    play.textContent=stopped?'▶':'❚❚';
+    play.setAttribute('aria-label',stopped?'Play preview':'Pause preview');
+  }
+  function show(step){
+    index=(index+step+items.length)%items.length;
+    items.forEach((item,i)=>{
+      item.dataset.place=(i-index+items.length)%items.length;
+      item.setAttribute('aria-hidden',String(i!==index));
+    });
+    if(play&&step)items[index].currentTime=0;
+    root.querySelector('.switch span').textContent=titles[index];
+    sync();
+  }
+  prev.onclick=()=>show(-1);
+  next.onclick=()=>show(1);
+  let start;
+  root.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+  root.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))show(dx<0?1:-1);
+    start=null;
+  });
+  if(play){
+    play.onclick=()=>{paused=!items[index].paused;sync()};
+    items.forEach((video,i)=>{
+      video.onplay=video.onpause=state;
+      video.onended=()=>{if(i===index)show(1)};
+    });
+    document.addEventListener('visibilitychange',sync);
+    reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
+    new IntersectionObserver(([entry])=>{
+      visible=entry.intersectionRatio>.32;sync();
+    },{threshold:[0,.33]}).observe(root);
+  }
+  show(0);
+}
+gallery($('.issues'),'img',['09  /  SpiceJet','08  /  Tata Sons','03  /  IndiGo']);
+gallery($('.reels'),'video',['Debt Snowball','Day 13 · Tax losses']);
