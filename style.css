@@ -11,8 +11,8 @@ header,footer,nav,.controls,.progress,.clock,.action,.tag,.connect,#audio,.wave,
 header,footer{position:fixed;left:0;right:0;justify-content:space-between;z-index:5;padding:0 var(--edge)}
 header{top:0;height:clamp(74px,12svh,130px);background:linear-gradient(var(--base) 10%,transparent)}
 footer{bottom:0;height:clamp(65px,10svh,110px);background:linear-gradient(transparent,var(--base) 92%)}
-.logo{width:50px;height:54px;position:relative;overflow:hidden;mix-blend-mode:multiply}
-.logo img{width:122px;position:absolute;top:-29px;left:-36px}
+.logo{width:50px;height:54px;display:grid;place-items:center;background:transparent}
+.logo svg{width:100%;height:auto;display:block;background:transparent}
 nav,.progress{position:absolute;left:50%;transform:translateX(-50%)}
 nav{gap:clamp(17px,2.6vw,56px);font-size:14px;font-weight:500}
 nav a{position:relative;padding:10px 0}
