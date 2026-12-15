@@ -1,18 +1,15 @@
 const $=selector=>document.querySelector(selector);
 // Set the public URL of each completed project to activate its entry.
 const projectURLs={model:'',dashboard:''};
-const future=$('#future-projects').content;
-for(const link of future.querySelectorAll('[data-project]')){
-  const url=projectURLs[link.dataset.project];
-  if(url.startsWith('https://'))link.href=url;
-  else link.remove();
-}
-if(future.querySelector('a')){
-  $('#tools').before(future);
+for(const [id,title] of [['model','Three-statement model'],['dashboard','Power BI dashboard']]){
+  if(!projectURLs[id].startsWith('https://'))continue;
   const link=document.createElement('a');
-  link.href='#projects';
-  link.textContent='Projects';
-  $('nav a[href="#tools"]').before(link);
+  link.href=projectURLs[id];
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.className='textlink';
+  link.textContent=title+' ↗';
+  $('#more-projects').append(link);
 }
 const chapters=[...document.querySelectorAll('section')];
 $('.progress').lastChild.textContent=String(chapters.length).padStart(2,'0');
@@ -42,7 +39,7 @@ menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
 function go(i){
   toggleMenu(false);
   const target=i<0?chapters.at(-1):scenes[i].section;
-  window.scrollTo({top:target.offsetTop,behavior:reduced.matches?'instant':'smooth'});
+  window.scrollTo({top:target.offsetTop,behavior:reduced.matches||document.body.classList.contains('still')?'instant':'smooth'});
 }
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=e=>{
   e.preventDefault();
@@ -52,6 +49,7 @@ $('#prev').onclick=()=>go(current-1);
 $('#next').onclick=()=>go(current+1);
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')toggleMenu(false);
+  if(e.target.matches("input"))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
     e.preventDefault();
@@ -100,14 +98,14 @@ function update(){
     if(rect.bottom<0||rect.top>vh)return;
     // Avoid covering the first or last lines of long mobile chapters.
     const offset=rect.top>0?rect.top:Math.min(0,rect.bottom-vh);
-    const t=reduced.matches?0:Math.max(-1,Math.min(1,offset/vh));
+    const t=reduced.matches||document.body.classList.contains('still')?0:Math.max(-1,Math.min(1,offset/vh));
     const fade=Math.max(0,1-Math.pow(Math.abs(t),2)*1.65);
     art.style.transform='translate3d(0,'+(-t*vh*.34)+'px,'+(-t*260)+'px) rotateY('+(-t*12)+'deg)';
     copy.style.transform='translate3d(0,'+(-t*vh*.14)+'px,'+(-t*110)+'px)';
     art.style.opacity=copy.style.opacity=fade;
 
   });
-  moveThread(reduced.matches?selected:progress);
+  moveThread(reduced.matches||document.body.classList.contains('still')?selected:progress);
   if(selected!==current){
     current=selected;
     $('output').value=String(selected+1).padStart(2,'0');
@@ -205,3 +203,76 @@ function gallery(root, selector, titles) {
 }
 gallery($('.issues'),'img',['09  /  SpiceJet','08  /  Tata Sons','03  /  IndiGo']);
 gallery($('.reels'),'video',['Debt Snowball','Day 13 · Tax losses']);
+
+// Pointer-driven light, parallax and floating copper flecks.
+const dust=$('#dust'),brush=dust.getContext('2d'),effects=$('#effects');
+let width,height,particles,frameId,previousTime=0;
+let mx=0,my=0,dx=0,dy=0,focus=0,inside=false,pausedFX=reduced.matches;
+function sizeDust(){
+  const scale=Math.min(2,devicePixelRatio);
+  width=innerWidth;height=innerHeight;
+  dust.width=width*scale;dust.height=height*scale;
+  brush.setTransform(scale,0,0,scale,0,0);
+  particles=Array.from({length:Math.min(108,Math.max(24,Math.round(width*height/13000)))},()=>({
+    x:Math.random()*width,y:Math.random()*height,z:.3+Math.random(),phase:Math.random()*6.28,vx:0,vy:0
+  }));
+}
+function paint(t){
+  frameId=requestAnimationFrame(paint);
+  if(t-previousTime<15)return;
+  const dt=Math.min(.044,(t-previousTime)/1000);
+  previousTime=t;
+  const ease=1-Math.exp(-dt*7);
+  focus+=((inside?1:0)-focus)*ease;
+  dx+=((inside?mx/width*2-1:0)-dx)*ease;
+  dy+=((inside?my/height*2-1:0)-dy)*ease;
+  if(Math.abs(dx)+Math.abs(dy)>.0001||inside){
+    const style=document.body.style;
+    style.setProperty('--px',(dx*11).toFixed(2)+'px');
+    style.setProperty('--py',(dy*8).toFixed(2)+'px');
+    style.setProperty('--rx',(-dy).toFixed(3));
+    style.setProperty('--ry',dx.toFixed(3));
+    style.setProperty('--angle',(Math.hypot(dx,dy)*2.8).toFixed(2)+'deg');
+  }
+  brush.clearRect(0,0,width,height);
+  if(focus>.01){
+    const light=brush.createRadialGradient(mx,my,0,mx,my,235);
+    light.addColorStop(0,'rgba(229,144,70,'+(.11*focus)+')');
+    light.addColorStop(1,'rgba(229,144,70,0)');
+    brush.fillStyle=light;brush.fillRect(mx-235,my-235,470,470);
+  }
+  for(const p of particles){
+    const ax=p.x-mx,ay=p.y-my,d=Math.hypot(ax,ay)||1;
+    const force=focus*Math.max(0,1-d/155);
+    const drag=Math.exp(-dt*3.2);
+    p.vx=p.vx*drag+dt*force*(ax-ay*.45)/d*560;
+    p.vy=p.vy*drag+dt*force*(ay+ax*.45)/d*560;
+    p.x=(p.x+dt*(p.vx+Math.sin(t*.0007+p.phase)*10*p.z)+width)%width;
+    p.y=(p.y+dt*(p.vy-12*p.z)+height)%height;
+    const radius=p.z*(1.32+force);
+    brush.fillStyle='rgba(179,93,46,'+(.26+.12*Math.sin(p.phase+t*.0016)+force*.28)+')';
+    brush.beginPath();brush.arc(p.x,p.y,radius,0,Math.PI*2);brush.fill();
+  }
+}
+window.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  mx=e.clientX;my=e.clientY;inside=true;
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>inside=false);
+window.addEventListener('blur',()=>inside=false);
+function refreshEffects(){
+  cancelAnimationFrame(frameId);
+  document.body.classList.toggle('still',pausedFX);
+  effects.title=pausedFX?'Enable visual effects':'Pause visual effects';
+  effects.setAttribute('aria-label',effects.title);
+  dust.hidden=pausedFX;
+  if(pausedFX){
+    ['--px','--py','--rx','--ry','--angle'].forEach(k=>document.body.style.removeProperty(k));
+  }else if(!document.hidden)frameId=requestAnimationFrame(paint);
+  schedule();
+}
+effects.onclick=()=>{pausedFX=!pausedFX;refreshEffects()};
+reduced.addEventListener('change',()=>{pausedFX=reduced.matches;refreshEffects()});
+document.addEventListener('visibilitychange',refreshEffects);
+window.addEventListener('resize',sizeDust);
+sizeDust();refreshEffects();

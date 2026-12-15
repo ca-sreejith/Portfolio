@@ -232,3 +232,50 @@ header,footer{background-color:var(--base)}
 #explains .switch{margin-top:14px}
 #explains .tag{margin-bottom:14px}
 }
+
+/* Portfolio */
+nav{gap:clamp(15px,2.15vw,50px)}
+nav a{white-space:nowrap}
+#portfolio h2{font-size:clamp(48px,6.4vw,125px)}
+#more-projects a{margin-right:20px}
+#dust{position:fixed;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+#effects{width:32px;height:36px;display:grid;place-items:center;color:var(--red)}
+.still #effects{opacity:.55;text-decoration:line-through}
+.still .device,.still u{animation:none}
+@media(min-width:971px){
+ .art:not(.portrait){translate:var(--px,0px) var(--py,0px);rotate:var(--rx,0) var(--ry,1) 0 var(--angle,0deg)}
+ .portrait img{transform:scale(1.035) translate(var(--px,0px),var(--py,0px))}
+ .copy{translate:calc(var(--px,0px) * -.45) calc(var(--py,0px) * -.45)}
+}
+@media(max-width:970px){
+ nav.open{overflow:auto;max-height:calc(100svh - 100px);gap:4px}
+}
+@media(max-width:720px){
+ #portfolio{gap:23px}
+ #portfolio h2{font-size:12vw}
+ #portfolio p{font-size:15px;line-height:1.4;margin-top:9px}
+ #effects{width:22px}
+ .controls{gap:6px}
+}
+@media(max-width:355px){.clock{letter-spacing:0;font-size:9px}.controls{gap:3px}}
+.selection a{display:grid;grid-template-columns:29% 1fr auto;align-items:center;gap:1.6vw;padding:3svh 0;border-top:1px solid #c4beb2}
+.selection a:last-child{border-bottom:1px solid #c4beb2}
+.selection h3{font-size:clamp(22px,2.15vw,54px)}
+.selection small{margin-bottom:9px}
+.selection span{font:24px Arial;transition:transform .35s}
+.selection a:hover{color:var(--red)}
+.selection a:hover span{transform:translateY(5px)}
+.selection a:first-child:hover span{transform:translateY(-5px)}
+.thumbnail{aspect-ratio:1.6;overflow:hidden;display:grid;place-items:center;transition:rotate .4s}
+.thumbnail img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumbnail svg{width:85%;max-height:100%}
+.gridpaper{background-color:#123933;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:14px 14px}
+.video-mark{background:#a7482d;color:#fff3df}
+.selection a:hover .thumbnail{rotate:-4deg}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .selection a{gap:12px;padding:2.6svh 0}
+ .selection small{font-size:9px;letter-spacing:.08em}
+ .selection h3{font-size:clamp(20px,5.4vw,31px)}
+ #portfolio h2 br{display:none}
+ #portfolio h2 em:before{content:' '}
+}
