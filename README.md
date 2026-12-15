@@ -1,11 +1,7 @@
-# Sreejith S • Portfolio
+# Sreejith S | Portfolio
 
-Pre-launch design draft. Publish after qualification and membership. Before launch, verify your availability, LinkedIn profile /in/casreejith/ and project descriptions.
+Static six-chapter portfolio with native scrolling, scroll-linked depth, a continuous return to Home, keyboard navigation, reduced motion, opt-in sound and a live IST clock. Uses the supplied headshot and monogram. DM Sans and Newsreader are served locally with their OFL licenses.
 
-Open index.html locally. No installation, build step, external assets or keys required. The WebGL liquid surface and optional synthesized soundtrack run locally.
+Open index.html or run python -m http.server from this directory. Vercel uses the Other preset with no build command. The story branch is standalone. Keep the older Next.js main branch separate.
 
-## Git and Vercel
-
-The fluid-preview branch contains a standalone site. Deploy its root using the Other preset with no build command. Use a protected preview until ready to launch. Do not merge this standalone tree over the original Next.js project.
-
-Edit index.html for copy, style.css for layout and motion.js for the surface shader, wave equation and audio.
+Update the LinkedIn articles link in index.html when a direct newsletter URL is available. The copy uses the requested post-qualification designation. Confirm professional details before sharing.
