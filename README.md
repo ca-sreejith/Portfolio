@@ -8,4 +8,4 @@ The copy uses the requested post-qualification designation. Confirm professional
 
 ## Portfolio updates
 
-Set a completed model or dashboard URL in projectURLs in motion.js to show its link within Portfolio. Empty values are omitted. The newsletter carousel uses the supplied LinkedIn covers. The phone plays muted seven-second reel excerpts. Social marks come from Simple Icons v13. The About portrait is generated from the owner's photo reference.
+Set a completed model or dashboard URL in projectURLs in motion.js to show its link instead of its In progress label in Projects. Empty values are omitted. The newsletter carousel uses the supplied LinkedIn covers. The phone plays muted seven-second reel excerpts. Social marks come from Simple Icons v13. The About portrait is generated from the owner's photo reference.

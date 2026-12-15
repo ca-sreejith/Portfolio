@@ -8,8 +8,9 @@ for(const [id,title] of [['model','Three-statement model'],['dashboard','Power B
   link.target='_blank';
   link.rel='noopener noreferrer';
   link.className='textlink';
-  link.textContent=title+' ↗';
-  $('#more-projects').append(link);
+  link.setAttribute('aria-label','View '+title);
+  link.textContent='View project ↗';
+  document.getElementById(id).querySelector('.case-meta span').replaceWith(link);
 }
 const chapters=[...document.querySelectorAll('section')];
 $('.progress').lastChild.textContent=String(chapters.length).padStart(2,'0');
