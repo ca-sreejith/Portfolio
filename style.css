@@ -125,3 +125,52 @@ b{font-family:Arial;font-weight:400;display:inline-block;rotate:45deg;margin-inl
 #tools p,#explains p{line-height:1.45}
 .series div{padding:6px 0}
 }
+/* The studio wall continues into the reading area. */
+.portrait{inset:0 0 0 auto;height:100%;width:65%;mix-blend-mode:normal;mask-image:linear-gradient(to right,transparent 1%,#000 40%)}
+.portrait img{object-fit:cover;object-position:55% 45%;filter:none;mask-image:none}
+header{background:linear-gradient(to bottom,rgba(246,244,239,.96),rgba(246,244,239,.72) 62%,transparent)}
+footer{background:linear-gradient(to top,#f6f4ef 0%,#f6f4efe6 45%,transparent)}
+.connect{background:#f6f4efad}
+.connect[aria-current=true]{background:var(--red);color:white}
+.controls{background:rgb(246 244 239 / calc(.88 * var(--cover,1)));border-radius:28px;padding:5px 6px 5px 16px}
+#thread{position:fixed;left:1vw;top:15svh;height:70svh;width:5vw;z-index:4;overflow:visible;pointer-events:none;fill:none}
+#track{stroke:#ac422b44;stroke-width:1}
+#ink{stroke:var(--red);stroke-width:1.6}
+#bead{fill:var(--red)}
+#halo{stroke:#ad422b66;fill:#ad422b10}
+.notes{padding:clamp(24px,3.5vw,64px);border-left:2px solid var(--red);background:#ede9de;box-shadow:0 18px 55px #39211210;rotate:2deg}
+.notes h3{margin:25px 0}
+.note{border-top:1px solid #bcb2a4;padding:18px 0 6px}
+.note strong{font-size:17px;font-weight:550}
+#about h2{font-size:5.4vw}
+.reach a{display:block;border-top:1px solid #bab9ae;padding:3svh 0;font:400 clamp(30px,3.4vw,60px) News,serif;letter-spacing:-.045em}
+.reach small{font-family:DM,sans-serif}
+.reach b{float:right;font-size:.72em}
+.reach a:hover,#restart:hover{color:var(--red)}
+#restart{font-size:14px;border-bottom:1px solid;margin-top:18px;padding-bottom:5px}
+@media(min-aspect-ratio:18/10){
+.portrait{width:60%}
+.portrait img{object-position:50% 30%}
+}
+@media(max-width:970px){#thread{left:0;width:4vw}}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+.portrait{inset:auto 0 0;height:61%;width:100%;mask-image:linear-gradient(transparent,#000 20%)}
+.portrait img{object-position:50% 35%}
+#home,#loop{padding-top:max(82px,12svh)}
+#thread{top:13svh;height:74svh;left:1vw;width:4vw}
+#bead{r:3px}#halo{r:6px}
+section{padding-inline:8vw 6vw}
+header,footer{background-color:var(--base)}
+.controls{padding:0}
+#about h2{font-size:min(12vw,7svh)}
+.notes h3{margin:12px 0}
+.note{padding:12px 0}
+.reach a{padding:2.2svh 0}
+}
+@media(max-width:720px){
+.portrait{height:min(100vw,57%);bottom:60px}
+.portrait img{object-position:50% 48%}
+#about .note p{font-size:14px;line-height:1.4}
+#about .copy p{line-height:1.42}
+#about{gap:26px}
+}

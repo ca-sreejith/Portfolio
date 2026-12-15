@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f4ef">
 <title>Sreejith S — Finance, research and technology</title>
-<link rel="icon" href="monogram.webp">
+<link rel="icon" sizes="48x48" type="image/png" href="icon-48.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="motion.js"></script>
 </head>
 <body>
+<svg id="thread" aria-hidden="true">
+<path id="track"/><path id="ink"/><circle id="halo" r="9"/><circle id="bead" r="4"/>
+</svg>
 <header>
 <a class="logo" href="#home" aria-label="Sreejith S home"><img src="monogram.webp" alt=""></a>
 <nav id="chapters" aria-label="Chapters">
 <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#tools">Tools</a><a href="#explains">Explains</a>
 </nav>
-<a class="connect" href="https://www.linkedin.com/in/casreejith/">Connect <span><b aria-hidden="true">↑</b></span></a>
+<a class="connect" href="#connect">Connect <span>↓</span></a>
 <button id="menu" aria-controls="chapters" aria-expanded="false">Menu</button>
 </header>
 <main>
@@ -31,19 +35,16 @@
 <section id="about">
 <div class="copy">
 <div class="tag">About me</div>
-<h2>From Kerala<br>to <em>Dammam.</em></h2>
-<p>I’m Sreejith, a Chartered Accountant from Karunagappally, Kerala. My three years of articleship took me from the books of local businesses to audit work in Saudi Arabia.</p>
-<p>One question stayed with me. What can a set of accounts tell us about how a business actually works? That’s what I explore in my writing and the tools I build.</p>
+<h2>What the numbers<br><em>leave out.</em></h2>
+<p>I’m Sreejith, a Chartered Accountant from Kerala. Working with restaurants, fuel dealers and contractors made me curious about the gap between making a sale and getting paid.</p>
+<p>Today I write about how businesses work, build accounting tools and explain tax in Malayalam.</p>
 </div>
-<div class="art atlas">
-<svg viewBox="0 0 500 470" aria-hidden="true">
-<defs><pattern id="grid" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#aaa599"/></pattern></defs>
-<circle cx="250" cy="235" r="212" fill="url(#grid)"/>
-<g fill="none" stroke="#bdb8ad"><circle cx="250" cy="235" r="212"/><circle cx="250" cy="235" r="160"/><circle cx="250" cy="235" r="108"/><path d="M250 0v470M15 235h470"/></g>
-<path class="route" d="M111 135 Q383 52 361 340" fill="none" stroke="currentColor" stroke-width="2"/>
-<g fill="currentColor"><circle cx="111" cy="135" r="6"/><circle cx="361" cy="340" r="6"/></g>
-<g font-size="19" fill="#20211e"><text x="67" y="169">Dammam</text><text x="305" y="377">Kerala</text></g>
-</svg></div>
+<div class="art notes">
+<small>From my notebook &nbsp; / &nbsp; Cash flow</small>
+<h3>Two sales. Different timelines.</h3>
+<div class="note"><strong>A restaurant</strong><p>A customer pays after dinner. The restaurant may still have a week to pay its supplier.</p></div>
+<div class="note"><strong>A contractor</strong><p>Wages and materials may be paid for weeks before the client approves the next bill.</p></div>
+</div>
 </section>
 <section id="experience">
 <div class="copy"><div class="tag">Experience</div><h2>Three years<br>in <em>practice.</em></h2><p>As an articled assistant, I followed transactions from the original invoice through to the financial statements and tax returns.</p></div>
@@ -86,10 +87,23 @@
 <div class="art"><div class="series"><small>Video series &nbsp; / &nbsp; Malayalam</small><h3>30 days.<br>30 tax tips.</h3>
 <div>01 &nbsp; &nbsp; Wedding gifts</div><div>06 &nbsp; &nbsp; NRE deposits</div><div>09 &nbsp; &nbsp; Rent paid to parents</div><div>13 &nbsp; &nbsp; Carrying losses forward</div></div></div>
 </section>
+<section id="connect">
+<div class="copy"><div class="tag">Connect with me</div>
+<h2>Let’s talk<em>.</em></h2>
+<p>If you’re hiring for a finance role, working on a tool or have a question about something I’ve written, I’d love to hear from you.</p>
+<a class="action" href="https://www.linkedin.com/in/casreejith/">Message me on LinkedIn <span><b aria-hidden="true">↑</b></span></a>
+</div>
+<div class="art reach">
+<a href="https://www.linkedin.com/in/casreejith/"><small>Professional conversations</small>LinkedIn <b aria-hidden="true">↑</b></a>
+<a href="https://github.com/ca-sreejith"><small>Code &amp; collaboration</small>GitHub <b aria-hidden="true">↑</b></a>
+<a href="https://www.instagram.com/sreejith.explains/"><small>Tax &amp; finance videos</small>Instagram <b aria-hidden="true">↑</b></a>
+<button id="restart">Back to the beginning ↓</button>
+</div>
+</section>
 </main>
 <footer>
 <div class="clock"><i></i> Kerala, IN <time></time> IST</div>
-<div class="progress"><output>01</output><div id="lines"></div>06</div>
+<div class="progress"><output>01</output><div id="lines"></div>07</div>
 <div class="controls"><button id="audio" aria-pressed="false" aria-label="Ambient sound"><span class="wave" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></span>Sound off</button><button id="prev" aria-label="Previous chapter">↑</button><button id="next" aria-label="Next chapter">↓</button></div>
 </footer>
 </body></html>
